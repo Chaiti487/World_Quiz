@@ -1,0 +1,101 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Leaderboard</title>
+</head>
+
+<body>
+
+<h1>Top Players</h1>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Score</th>
+</tr>
+
+<% players.forEach(player => { %>
+
+<tr>
+<td><%= player.name %></td>
+<td><%= player.score %></td>
+</tr>
+
+<% }) %>
+
+</table>
+
+<br>
+
+<a href="/">Back to Game</a>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard — World Capital Quiz</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <div class="leaderboard-wrap">
+
+    <div class="leaderboard-header">
+      <span class="crown">👑</span>
+      <h1>Hall of Fame</h1>
+      <p>The world's greatest geographers</p>
+    </div>
+
+    <div class="leaderboard-card">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank &amp; Player</th>
+            <th>Best Streak</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% players.forEach((player, index) => { %>
+            <tr>
+              <td>
+                <div class="rank-cell">
+                  <% if (index === 0) { %>
+                    <span class="rank-medal">🥇</span>
+                  <% } else if (index === 1) { %>
+                    <span class="rank-medal">🥈</span>
+                  <% } else if (index === 2) { %>
+                    <span class="rank-medal">🥉</span>
+                  <% } else { %>
+                    <span class="rank-num">#<%= index + 1 %></span>
+                  <% } %>
+                  <span class="player-name"><%= player.name %></span>
+                </div>
+              </td>
+              <td><%= player.score %></td>
+            </tr>
+          <% }) %>
+          <% if (players.length === 0) { %>
+            <tr>
+              <td colspan="2" style="text-align:center; color: var(--text-muted); font-style:italic; padding: 2rem;">
+                No scores yet — be the first!
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+
+      <div class="leaderboard-footer">
+        <a href="/">← Back to Quiz</a>
+      </div>
+    </div>
+
+    <div class="ornament" style="margin-top:1.5rem;">✦ ✦ ✦</div>
+
+  </div>
+</body>
+</html>

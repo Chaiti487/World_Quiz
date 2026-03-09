@@ -1,0 +1,108 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Capital Quiz</title>
+<link rel="stylesheet" href="/styles/main.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="/leaderboard">Leaderboard</a>
+<a href="/logout">Logout</a>
+
+<h3>Score: <%= totalScore %></h3>
+
+<h1><%= question ? question.country_name : "Loading..." %></h1>
+
+<form action="/submit" method="POST">
+
+<input type="text" name="answer" placeholder="Enter capital" required>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Capital Quiz</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <div class="quiz-wrapper">
+
+    <!-- Header -->
+    <div class="quiz-header">
+      <div class="quiz-logo">
+        <span>🌐</span> Capital Quiz
+      </div>
+      <nav class="nav-links">
+        <a href="/leaderboard">🏆 Rankings</a>
+        <a href="/logout">Sign Out</a>
+      </nav>
+    </div>
+
+    <!-- Score -->
+    <div class="score-display">
+      <span class="score-label">Current Streak</span>
+      <span class="score-value"><%= totalScore %></span>
+      <% if (totalScore >= 5) { %>
+        <span class="score-streak">🔥 On fire!</span>
+      <% } else if (totalScore >= 3) { %>
+        <span class="score-streak">⭐ Keep going!</span>
+      <% } %>
+    </div>
+
+    <!-- Feedback -->
+    <% if (typeof wasCorrect !== 'undefined') { %>
+      <% if (wasCorrect) { %>
+        <div class="feedback feedback-correct">
+          <span class="feedback-icon">✓</span>
+          <span>Correct! Well done, geographer.</span>
+        </div>
+      <% } else { %>
+        <div class="feedback feedback-wrong">
+          <span class="feedback-icon">✕</span>
+          <span>Not quite — your streak has been reset. Try again!</span>
+        </div>
+      <% } %>
+    <% } %>
+
+    <!-- Quiz Card -->
+    <div class="quiz-card">
+      <p class="quiz-prompt">Name the capital of</p>
+      <h1 class="country-name"><%= question ? question.country : "Loading…" %></h1>
+      <p class="quiz-hint">Type the capital city below</p>
+
+      <form action="/submit" method="POST" class="answer-form">
+        <div class="answer-input-wrap">
+          <input
+            type="text"
+            name="answer"
+            placeholder="Capital city…"
+            autocomplete="off"
+            autocapitalize="words"
+            spellcheck="false"
+            required
+            autofocus
+          >
+          <span class="answer-input-icon">📍</span>
+        </div>
+        <button type="submit">Submit Answer</button>
+      </form>
+    </div>
+
+    <div class="ornament" style="margin-top:1.5rem;">✦ ✦ ✦</div>
+
+  </div>
+</body>
+</html>
